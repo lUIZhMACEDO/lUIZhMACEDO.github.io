@@ -3,119 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Soccer Analytics Site - AI-powered soccer analytics platform in development by Luiz Macedo.">
-    <title>Soccer Analytics Site - Luiz Macedo Portfolio</title>
-    <meta property="og:title" content="Soccer Analytics Platform - Luiz Macedo Portfolio">
-    <meta property="og:description" content="AI-powered soccer analytics platform in development.">
+    <title>Soccer Foul-Won Model | Luiz Macedo</title>
+    <meta name="description" content="A calibrated XGBoost model on about 1.3M StatsBomb events that predicts fouls won, built for a Swish Analytics challenge. 0.80 ROC-AUC on held-out matches.">
+    <meta name="author" content="Luiz Macedo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Soccer Foul-Won Model | Luiz Macedo">
+    <meta property="og:description" content="A calibrated XGBoost model on about 1.3M StatsBomb events that predicts fouls won, built for a Swish Analytics challenge. 0.80 ROC-AUC on held-out matches.">
     <meta property="og:image" content="https://luizhmacedo.github.io/assets/images/Transparent_Luiz.png">
     <meta property="og:url" content="https://luizhmacedo.github.io/soccerproject.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://luizhmacedo.github.io/soccerproject.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">Portfolio</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html" class="active">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-        </ul>
-        <div class="mobile-menu">
-            <div class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu-links">
-                <a href="index.html">Home</a>
-                <a href="projects.html" class="active">Projects</a>
-                <a href="about.html">About</a>
-            </div>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <canvas id="data-particles"></canvas>
-
-    <section class="project-detail">
+    <header class="site-header">
         <div class="container">
-            <h1>Soccer Analytics Site (In Development)</h1>
-            <div class="project-description">
-                <p>A project aimed at changing how soccer fans and professionals analyze the beautiful game. This platform is currently in development, with a focus on creating a sophisticated analytics system that will provide unprecedented insights into player and team performance.</p>
-                
-                <div class="development-status">
-                    <h3>Current Development Focus:</h3>
-                    <ul>
-                        <li>Integrating with soccer data APIs to gather comprehensive match and player statistics</li>
-                        <li>Developing AI models to analyze player performance patterns and predict potential</li>
-                        <li>Creating intuitive visualizations for complex statistical analysis</li>
-                        <li>Building a user-friendly interface for both casual fans and professional analysts</li>
-                    </ul>
-                </div>
-
-                <div class="project-vision">
-                    <h3>Vision:</h3>
-                    <p>This platform aims to bridge the gap between raw soccer data and actionable insights. By leveraging AI and machine learning, it will provide:</p>
-                    <ul>
-                        <li>Detailed player performance analysis with strengths and areas for improvement</li>
-                        <li>Team tactical insights based on historical and real-time data</li>
-                        <li>Predictive analytics for player development and match outcomes</li>
-                        <li>Community features for fans to share and discuss analyses</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="project-images">
-                <h3>Concept Designs</h3>
-                <div class="image-grid">
-                    <div class="image-container main-image">
-                        <img src="projects/soccerproject/SoccerConcept/HomePage.png" alt="Soccer Analytics Homepage">
-                        <div class="image-caption">
-                            <h4>Homepage Design</h4>
-                            <p>Main dashboard showcasing live matches, statistics, and key features</p>
-                        </div>
-                    </div>
-                    <div class="image-container main-image">
-                        <img src="projects/soccerproject/SoccerConcept/PlayerPage.png" alt="Player Profile Page">
-                        <div class="image-caption">
-                            <h4>Player Profile</h4>
-                            <p>Comprehensive player statistics and performance metrics</p>
-                        </div>
-                    </div>
-                    <div class="image-container main-image">
-                        <img src="projects/soccerproject/SoccerConcept/PlayerAnalysis.png" alt="Player Analysis">
-                        <div class="image-caption">
-                            <h4>Performance Analysis</h4>
-                            <p>AI-driven insights into player strengths and development areas</p>
-                        </div>
-                    </div>
-                    <div class="image-container main-image">
-                        <img src="projects/soccerproject/SoccerConcept/PlayerAnaylis2.png" alt="Advanced Player Analysis">
-                        <div class="image-caption">
-                            <h4>Advanced Analytics</h4>
-                            <p>Detailed statistical breakdown and performance trends</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="back-button">
-                <a href="projects.html" class="btn"><i class="fas fa-arrow-left"></i> Back to Projects</a>
-            </div>
+            <a href="index.html" class="logo">Luiz Macedo</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <footer class="social-footer">
-        <div class="social-links">
-            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-github fa-2x"></i></a>
-            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-linkedin fa-2x"></i></a>
-            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon"><i class="fas fa-envelope fa-2x"></i></a>
+    <main id="main">
+        <section class="page-head">
+            <div class="container narrow">
+                <a class="back-link" href="projects.html">&larr; All projects</a>
+                <p class="eyebrow">Machine learning</p>
+                <h1>Predicting fouls won in soccer</h1>
+                <p class="lead">A calibrated XGBoost model that estimates how likely a touch of the ball is to end in a foul won. I built it for a Swish Analytics challenge.</p>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:0">
+            <div class="container narrow prose">
+                <div class="facts">
+                    <div class="fact"><strong>~1.3M</strong><span>StatsBomb events</span></div>
+                    <div class="fact"><strong>~381K</strong><span>touches modeled</span></div>
+                    <div class="fact"><strong>1.6%</strong><span>base rate</span></div>
+                    <div class="fact"><strong>0.80</strong><span>ROC-AUC on held-out matches</span></div>
+                </div>
+
+                <h2>The problem</h2>
+                <p>Fouls won are rare. Only about 1.6% of the touches in the data end with the player winning a foul. With a base rate that low, accuracy doesn't tell you much, because guessing "no foul" every time would be right over 98% of the time. ROC-AUC and calibration are better ways to judge a model like this.</p>
+
+                <h2>What I did</h2>
+                <ul>
+                    <li>Started from about 1.3M StatsBomb event records and worked with the roughly 381K touches in them.</li>
+                    <li>Built 24 features for each touch.</li>
+                    <li>Trained an XGBoost classifier and calibrated its probabilities, so the predicted chances line up with how often fouls actually happen.</li>
+                    <li>Tested on held-out matches, so no match shows up in both training and testing. The model scored 0.80 ROC-AUC.</li>
+                </ul>
+
+                <h2>Tools</h2>
+                <ul class="tags"><li>Python</li><li>XGBoost</li><li>StatsBomb data</li></ul>
+
+                <p class="callout">The code is in a private repo, so there's no public link for this one.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
+            <div class="footer-links">
+                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>

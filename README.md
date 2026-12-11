@@ -1,39 +1,37 @@
 # luizhmacedo.github.io
 
 My portfolio site, live at [luizhmacedo.github.io](https://luizhmacedo.github.io). It's plain HTML,
-CSS and JavaScript with no framework or build step, hosted on GitHub Pages. The charts on the home
-page use Chart.js from a CDN.
+CSS and JavaScript with no framework or build step, hosted on GitHub Pages.
 
 ## What's on it
 
-- **Stock Analyst**: a Streamlit dashboard that scores a portfolio and emails a report every weekday.
-  Code is in [quant-research-system](https://github.com/lUIZhMACEDO/quant-research-system).
-- **Premier League injury risk**: a Tableau dashboard on injuries by position, age group and height,
-  built from Transfermarkt injury histories.
-- **Premier League database**: a SQL database of every match since 1992, with queries comparing home
-  and away results.
-- **Cheiro de Mãe**: a small product site I built, deployed on Vercel.
-- **Soccer article**: an opinion piece I wrote on the 2022 World Cup.
+- **Quant Research System**: a Python ETL pipeline that loads daily prices and FRED macro data into
+  SQLite, with tests and CI. Code is in [quant-research-system](https://github.com/lUIZhMACEDO/quant-research-system).
+- **ROSSA LLM Pipeline**: my senior design work at UConn Health. Code is in
+  [rossa-llm-pipeline](https://github.com/lUIZhMACEDO/rossa-llm-pipeline).
+- **ML Trading Bot**: a walk-forward model ensemble and backtester on Alpaca paper trading. Code is in
+  [trading-bot-ml](https://github.com/lUIZhMACEDO/trading-bot-ml).
+- **Soccer foul-won model**: a calibrated XGBoost model on StatsBomb data (code is private).
+- **Premier League injury dashboard**: a Tableau dashboard on injuries by position, age and height.
+- **Premier League database**: a SQL Server database of match results since 1992.
+- **World Cup 2022 article**: an opinion piece I wrote.
 
 ## Layout
 
 ```
 index.html              home page
-about.html              background and skills
 projects.html           all projects
-stock-analyst.html      Stock Analyst writeup with the embedded app
-injury-analytics.html   injury dashboard writeup
-DBproject.html          SQL database writeup (charts in DBproject/)
-soccerproject.html      soccer site concept (mockups in projects/soccerproject/)
+about.html              education, experience and skills
+contact.html            email, LinkedIn and GitHub
+stock-analyst.html      Quant Research System write-up
+soccerproject.html      soccer foul-won model write-up
+injury-analytics.html   injury dashboard write-up (charts in "EPL Project Pictures/")
+DBproject.html          SQL database write-up (screenshots in DBproject/)
 soccer-article.html     the article, PDF in assets/docs/
-contact.html            contact form (opens your mail app)
 styles.css, script.js   shared styles and page behavior
 ```
 
 ## Run it locally
-
-Clone the repo and open `index.html` in a browser. Some browsers block local files from loading
-fonts and the PDF viewer, so a local server works better:
 
 ```bash
 git clone https://github.com/lUIZhMACEDO/lUIZhMACEDO.github.io.git
@@ -45,5 +43,5 @@ Then go to http://localhost:8000.
 
 ## Deploying
 
-GitHub Pages serves the `main` branch automatically, so pushing to `main` updates the live site
-within a minute or two.
+GitHub Pages serves the `main` branch, so pushing to `main` updates the live site within a minute
+or two.

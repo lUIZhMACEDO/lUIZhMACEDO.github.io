@@ -3,271 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Stock Analyst - A full-stack portfolio analysis tool with technical indicators, signals, and automated email reports.">
-    <title>Stock Analyst - Luiz Macedo Portfolio</title>
+    <title>Quant Research System | Luiz Macedo</title>
+    <meta name="description" content="Quant Research System: a Python ETL pipeline that loads stock prices and FRED macro data into SQLite, with validation, screens, a Streamlit dashboard, 192 tests and CI.">
+    <meta name="author" content="Luiz Macedo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quant Research System | Luiz Macedo">
+    <meta property="og:description" content="Quant Research System: a Python ETL pipeline that loads stock prices and FRED macro data into SQLite, with validation, screens, a Streamlit dashboard, 192 tests and CI.">
+    <meta property="og:image" content="https://luizhmacedo.github.io/assets/images/Transparent_Luiz.png">
+    <meta property="og:url" content="https://luizhmacedo.github.io/stock-analyst.html">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://luizhmacedo.github.io/stock-analyst.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        .app-embed-section {
-            width: 100%;
-            max-width: 100vw;
-            padding: 2rem 1rem;
-            background: #0b0e11;
-            overflow-x: hidden;
-        }
-        .app-embed-section h3 {
-            text-align: center;
-            font-size: 1.8rem;
-            color: #f0b90b;
-            margin-bottom: 0.5rem;
-        }
-        .app-embed-section p {
-            text-align: center;
-            color: #6b7280;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-        .app-embed-section .embed-frame {
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-        }
-        .app-embed-section iframe {
-            width: 100%;
-            height: 850px;
-            border: 2px solid #1e2533;
-            border-radius: 12px;
-            background: #0b0e11;
-        }
-        @media (max-width: 768px) {
-            .app-embed-section { padding: 1.5rem 0.75rem; }
-            .app-embed-section h3 { font-size: 1.4rem; }
-            .app-embed-section p { font-size: 0.9rem; padding: 0 0.5rem; }
-            .app-embed-section iframe { height: 600px; min-height: 500px; }
-        }
-        @media (max-width: 480px) {
-            .app-embed-section { padding: 1rem 0.5rem; }
-            .app-embed-section iframe { height: 550px; min-height: 450px; }
-        }
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 1.5rem 0;
-        }
-        .tech-tag {
-            display: inline-block;
-            padding: 6px 16px;
-            background: rgba(240, 185, 11, 0.1);
-            border: 1px solid rgba(240, 185, 11, 0.3);
-            border-radius: 20px;
-            font-size: 0.85rem;
-            color: #f0b90b;
-            font-weight: 600;
-        }
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 2rem 0;
-        }
-        .feature-card {
-            background: #141821;
-            border: 1px solid #1e2533;
-            border-radius: 10px;
-            padding: 20px;
-        }
-        .feature-card i {
-            font-size: 1.5rem;
-            color: #f0b90b;
-            margin-bottom: 10px;
-        }
-        .feature-card h4 {
-            color: white;
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-        .feature-card p {
-            color: #6b7280;
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-        .project-links {
-            display: flex;
-            gap: 16px;
-            margin: 1.5rem 0;
-            flex-wrap: wrap;
-        }
-        .project-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 24px;
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .btn-primary {
-            background: #f0b90b;
-            color: #0b0e11;
-        }
-        .btn-primary:hover {
-            background: #d4a30a;
-            transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 1px solid #1e2533;
-        }
-        .btn-secondary:hover {
-            border-color: #f0b90b;
-            color: #f0b90b;
-            transform: translateY(-2px);
-        }
-        @media (max-width: 768px) {
-            .feature-grid { grid-template-columns: 1fr; }
-        }
-    </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="logo">Luiz Macedo</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html" class="active">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-        </ul>
-        <div class="mobile-menu">
-            <div class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu-links">
-                <a href="index.html">Home</a>
-                <a href="projects.html" class="active">Projects</a>
-                <a href="about.html">About</a>
-            </div>
-        </div>
-    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <canvas id="data-particles"></canvas>
-
-    <section class="project-detail">
-        <h1>Stock Analyst</h1>
-        <div class="project-content">
-            <div class="project-description">
-                <h2>Overview</h2>
-                <p>I got tired of checking my portfolio manually and flipping between Yahoo Finance and a spreadsheet. So I built this: you drop in your tickers, shares, and average cost, and it tells you what to buy, hold, or trim. It pulls live data, runs technicals like RSI and MACD, grabs analyst ratings, and can even email you a full report every morning. The public version is read-only—you enter your own data and nothing gets saved. Try it below.</p>
-
-                <h2>Tech Stack</h2>
-                <div class="tech-stack">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Streamlit</span>
-                    <span class="tech-tag">yfinance</span>
-                    <span class="tech-tag">Finnhub API</span>
-                    <span class="tech-tag">Pandas</span>
-                    <span class="tech-tag">NumPy</span>
-                    <span class="tech-tag">TA-Lib</span>
-                    <span class="tech-tag">Google News RSS</span>
-                    <span class="tech-tag">SMTP / Gmail</span>
-                    <span class="tech-tag">GitHub Actions</span>
-                    <span class="tech-tag">Streamlit Cloud</span>
-                    <span class="tech-tag">Plotly</span>
-                </div>
-            </div>
-
-            <!-- LIVE APP EMBED -->
-            <section class="app-embed-section">
-                <h3><i class="fas fa-chart-line" style="margin-right:10px;"></i>Live Application</h3>
-                <p><i class="fas fa-info-circle" style="color:#f0b90b;margin-right:5px;"></i>Enter your stocks below to try it. Your data stays in your session—no personal portfolios are exposed.</p>
-                <div class="embed-frame">
-                    <iframe src="https://ai-stock-analyst-1.streamlit.app/?embedded=true"
-                            allow="clipboard-write"
-                            loading="lazy"
-                            title="Stock Analyst"></iframe>
-                </div>
-            </section>
-
-            <div class="project-description">
-                <h2>Features</h2>
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <i class="fas fa-signal"></i>
-                        <h4>Smart Signals</h4>
-                        <p>Per-ticker BUY/SELL/HOLD/TRIM signals based on P&L thresholds, PE ratios, RSI levels, 52-week positioning, and ticker-specific strategies for different asset classes.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-chart-bar"></i>
-                        <h4>Technical Indicators</h4>
-                        <p>Real-time RSI, MACD, Bollinger Bands, EMA 20/50 crossovers, ATR-based stop-loss and target levels, and volume analysis vs 20-day average.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-users"></i>
-                        <h4>Analyst Ratings</h4>
-                        <p>Aggregated Buy/Hold/Sell counts from Wall Street analysts, consensus price targets (low/mean/high), and 30-day insider buy/sell transaction tracking via Finnhub.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-shield-alt"></i>
-                        <h4>Risk Dashboard</h4>
-                        <p>Portfolio-level weighted beta, sector exposure breakdown, per-position 1-day risk, and 95% Value at Risk (VaR) calculation using historical volatility.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-calendar-alt"></i>
-                        <h4>Timeline Analysis</h4>
-                        <p>Short-term (0-30d), medium-term (1-6mo), and long-term (6-24mo) outlook with support/resistance levels, earnings catalysts, and invalidation triggers.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-envelope"></i>
-                        <h4>Email Reports</h4>
-                        <p>Full HTML report delivered to the user's inbox with the same dark-themed professional layout, including all charts, signals, technicals, and risk data.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-coins"></i>
-                        <h4>Crypto Tab</h4>
-                        <p>Fear & Greed Index, live BTC/ETH/SOL/BNB/XRP prices, and technical indicators for major cryptocurrencies.</p>
-                    </div>
-                </div>
-
-                <h2>How It Works</h2>
-                <p>The system pulls data from multiple sources with automatic fallbacks:</p>
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Luiz Macedo</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
-                    <li><strong>Yahoo Finance (yfinance):</strong> Live prices, historical OHLCV data, company fundamentals (PE, market cap, 52-week range), and earnings dates.</li>
-                    <li><strong>Finnhub API:</strong> Analyst consensus recommendations, price targets, insider transactions, earnings calendar, and general market news with rate limiting.</li>
-                    <li><strong>Google News RSS:</strong> Deduplicated headlines per ticker and macro-level news scanning with keyword-based risk flagging for portfolio-relevant events.</li>
-                    <li><strong>TA Library:</strong> RSI (14-period), MACD (12/26/9), Bollinger Bands (20, 2-std), EMA 20/50 crossovers, and ATR (14-period) computed from 6-month daily history.</li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
                 </ul>
-                <p>All data is cached for 30 minutes, API calls include timeout handling and graceful degradation, and Finnhub requests are rate-limited at 0.3s intervals to respect free-tier limits.</p>
-
-                <h2>Architecture</h2>
-                <ul>
-                    <li><strong>main.py</strong> -- Core analysis engine: 1,200+ lines handling data fetching, caching, indicator computation, signal generation, trade strategy detection, risk math, and HTML email builder.</li>
-                    <li><strong>app.py</strong> -- Streamlit frontend: Public-facing input form, portfolio analysis, interactive dashboard with 4 tabs (Portfolio, Trade Ideas, Technicals, Risk & News), and email delivery.</li>
-                    <li><strong>GitHub Actions</strong> -- Automated CI/CD: Daily scheduled runs (Mon-Fri 7:30 AM EST) that execute the full analysis pipeline and send email reports without requiring the host machine.</li>
-                    <li><strong>Streamlit Cloud</strong> -- Zero-config deployment: Connected to the GitHub repo for automatic deploys on every push, with secrets managed through the platform.</li>
-                </ul>
-            </div>
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <footer class="social-footer">
-        <div class="social-links">
-            <a href="https://github.com/lUIZhMACEDO" target="_blank" class="social-icon">
-                <i class="fab fa-github fa-2x"></i>
-            </a>
-            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" class="social-icon">
-                <i class="fab fa-linkedin fa-2x"></i>
-            </a>
-            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon">
-                <i class="fas fa-envelope fa-2x"></i>
-            </a>
+    <main id="main">
+        <section class="page-head">
+            <div class="container narrow">
+                <a class="back-link" href="projects.html">&larr; All projects</a>
+                <p class="eyebrow">Data engineering</p>
+                <h1>Quant Research System</h1>
+                <p class="lead">A Python pipeline that collects market and economic data, checks it, stores it in a SQLite database, and turns it into a dashboard and a weekday email report.</p>
+                <div class="button-row">
+                    <a class="button" href="https://github.com/lUIZhMACEDO/quant-research-system" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top:0">
+            <div class="container narrow prose">
+                <div class="facts">
+                    <div class="fact"><strong>5 years</strong><span>of daily prices</span></div>
+                    <div class="fact"><strong>16</strong><span>FRED macro series</span></div>
+                    <div class="fact"><strong>13</strong><span>SQLite tables</span></div>
+                    <div class="fact"><strong>192</strong><span>pytest tests</span></div>
+                </div>
+
+                <h2>Why I built it</h2>
+                <p>I used to check my stocks by hand, flipping between Yahoo Finance and a spreadsheet. This started as a small script to do that for me. It grew into a real data pipeline, and I recently restructured it so it is tested and easier to work on.</p>
+
+                <h2>How it works</h2>
+                <ol class="steps">
+                    <li><strong>Ingest.</strong> Pull 5 years of daily prices for a list of tickers, plus 16 macro series from FRED.</li>
+                    <li><strong>Validate.</strong> Run data-quality checks on what came in and report any problems.</li>
+                    <li><strong>Store.</strong> Load everything into a 13-table SQLite schema.</li>
+                    <li><strong>Screen.</strong> Compute indicators like RSI, MACD and Bollinger Bands, then run rule-based screens over a watchlist.</li>
+                    <li><strong>Report.</strong> Show the results in a Streamlit dashboard and send an email report every weekday morning.</li>
+                </ol>
+
+                <h2>Tests and CI</h2>
+                <p>The code lives in a <code>src/</code> package with 192 pytest tests, and none of them need the network. CI on GitHub Actions runs ruff and pytest. Settings like API keys and email credentials come from environment variables, so nothing sensitive is in the code.</p>
+
+                <h2>Tools</h2>
+                <ul class="tags"><li>Python</li><li>pandas</li><li>SQLite</li><li>yfinance</li><li>FRED</li><li>pytest</li><li>ruff</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+
+                <p class="callout">The live dashboard is password protected, so it isn't embedded here. The README in the repo shows how to run the pipeline locally on sample data.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
+            <div class="footer-links">
+                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
         </div>
     </footer>
 

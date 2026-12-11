@@ -3,89 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Premier League Database Project - SQL database system managing 20,000+ Premier League matches from 1992 to present.">
-    <title>Premier League Database - Luiz Macedo Portfolio</title>
-    <meta property="og:title" content="Premier League Database - Luiz Macedo Portfolio">
-    <meta property="og:description" content="SQL database system managing 20,000+ Premier League matches from 1992 to present.">
+    <title>Premier League SQL Database | Luiz Macedo</title>
+    <meta name="description" content="A SQL Server database of Premier League match results since 1992 with home and away records, a stored procedure and a trigger.">
+    <meta name="author" content="Luiz Macedo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Premier League SQL Database | Luiz Macedo">
+    <meta property="og:description" content="A SQL Server database of Premier League match results since 1992 with home and away records, a stored procedure and a trigger.">
     <meta property="og:image" content="https://luizhmacedo.github.io/assets/images/Transparent_Luiz.png">
     <meta property="og:url" content="https://luizhmacedo.github.io/DBproject.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://luizhmacedo.github.io/DBproject.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">Luiz Macedo</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html" class="active">Projects</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="mobile-menu">
-            <div class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu-links">
-                <a href="index.html">Home</a>
-                <a href="projects.html" class="active">Projects</a>
-                <a href="about.html">About</a>
-                <a href="contact.html">Contact</a>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Luiz Macedo</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <canvas id="data-particles"></canvas>
-
-    <section class="project-detail">
-        <h1>Premier League Database</h1>
-        <div class="project-content">
-            <div class="project-description">
-                <h2>Overview</h2>
-                <p>I love soccer stats. So I built a SQL database with every Premier League match since 1992—over 20,000 games from Kaggle. The goal was to answer questions like "who's best at home?" or "biggest away wins" without manually crunching spreadsheets.</p>
-
-                <h2>Data Source & Structure</h2>
-                <p>I used a Kaggle dataset that includes all Premier League matches up to the current date. The main challenge was interpreting the FTR (Full Time Result) column, which only stores three values:</p>
-                <ul>
-                    <li><strong>H</strong> — Home win</li>
-                    <li><strong>D</strong> — Draw</li>
-                    <li><strong>A</strong> — Away win</li>
-                </ul>
-                <p>I created a custom function to translate these into wins, losses, and draws for each team:</p>
-                <ul>
-                    <li>Home win → 1 win for home team, 1 loss for away team</li>
-                    <li>Draw → 1 draw for both teams</li>
-                    <li>Away win → 1 loss for home team, 1 win for away team</li>
-                </ul>
-                <p>The database aggregates these results into tables showing teams with the best home records, best away records, and overall most wins.</p>
-
-                <h2>Technical Implementation</h2>
-                <ul>
-                    <li><strong>Stored procedure (UpdateTeamStats):</strong> Synchronizes the GoalsScored and GoalsConceded columns across the HomeTeam and AwayTeam tables, ensuring data integrity and accuracy.</li>
-                    <li><strong>Database trigger (UpdateTeamStatsTrigger):</strong> Automatically executes the UpdateTeamStats procedure after any insert or update operation on the relevant tables, keeping statistics in sync without manual intervention.</li>
-                </ul>
+    <main id="main">
+        <section class="page-head">
+            <div class="container narrow">
+                <a class="back-link" href="projects.html">&larr; All projects</a>
+                <p class="eyebrow">SQL</p>
+                <h1>Premier League SQL Database</h1>
+                <p class="lead">A SQL Server database of every Premier League match since the 1992-93 season, built to answer questions like which teams are best at home and which do best away.</p>
             </div>
-            <div class="project-images">
-                <img src="DBproject/image%20(1).png" alt="Database schema and tables">
-                <img src="DBproject/image%20(2).png" alt="Query results and team statistics">
-                <img src="DBproject/image%20(3).png" alt="Stored procedures and triggers">
-            </div>
-            <div class="back-button">
-                <a href="projects.html" class="btn"><i class="fas fa-arrow-left"></i> Back to Projects</a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <footer class="social-footer">
-        <div class="social-links">
-            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-github fa-2x"></i></a>
-            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-linkedin fa-2x"></i></a>
-            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon"><i class="fas fa-envelope fa-2x"></i></a>
+        <section class="section" style="padding-top:0">
+            <div class="container narrow prose">
+                <h2>The data</h2>
+                <p>The match data comes from a Kaggle dataset. Each row is one match, with the season, date, teams, goals and an FTR (full-time result) column. FTR only holds three values: H for a home win, D for a draw and A for an away win.</p>
+                <p>To get a record for each team, every result has to count for both sides. I wrote a function that turns each result into wins, losses and draws:</p>
+                <ul>
+                    <li><strong>H:</strong> a win for the home team and a loss for the away team.</li>
+                    <li><strong>D:</strong> a draw for both teams.</li>
+                    <li><strong>A:</strong> a loss for the home team and a win for the away team.</li>
+                </ul>
+                <p>From there the database builds separate home and away tables for every team, plus summary tables like the top four teams by total wins.</p>
+
+                <h2>Keeping it in sync</h2>
+                <ul>
+                    <li><strong>Stored procedure (UpdateTeamStats):</strong> updates goals scored and goals conceded in the HomeTeam and AwayTeam tables.</li>
+                    <li><strong>Trigger (UpdateTeamStatsTrigger):</strong> runs the procedure after any insert or update, so the numbers stay correct without running anything by hand.</li>
+                </ul>
+
+                <h2>Tools</h2>
+                <ul class="tags"><li>SQL Server</li><li>T-SQL</li><li>SSMS</li></ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <h2>Screenshots</h2>
+                <div class="figure-grid">
+                    <figure>
+                        <button class="zoom" type="button" aria-label="Enlarge: Matches table"><img src="DBproject/image%20(1).png" alt="SQL Server query of the matches table" loading="lazy"></button>
+                        <figcaption><strong>Matches table</strong>One row per match, with the season, date, teams, goals and the FTR result column.</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="zoom" type="button" aria-label="Enlarge: HomeTeam table"><img src="DBproject/image%20(2).png" alt="SQL Server query of the HomeTeam table" loading="lazy"></button>
+                        <figcaption><strong>HomeTeam table</strong>Each team's home goals scored and conceded, wins, losses and draws.</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="zoom" type="button" aria-label="Enlarge: AwayTeam table"><img src="DBproject/image%20(3).png" alt="SQL Server query of the AwayTeam table" loading="lazy"></button>
+                        <figcaption><strong>AwayTeam table</strong>The same numbers for away matches.</figcaption>
+                    </figure>
+                    <figure>
+                        <button class="zoom" type="button" aria-label="Enlarge: Top4Teams"><img src="DBproject/image.png" alt="SQL Server query of the Top4Teams table" loading="lazy"></button>
+                        <figcaption><strong>Top4Teams</strong>Total wins, losses and draws for Manchester United, Arsenal, Chelsea and Liverpool.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
+            <div class="footer-links">
+                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
         </div>
     </footer>
 

@@ -3,111 +3,131 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Luiz Macedo - Data Scientist. Learn about my skills, experience, and background in data analytics.">
-    <title>About Me - Luiz Macedo Portfolio</title>
-    <meta property="og:title" content="About - Luiz Macedo Portfolio">
-    <meta property="og:description" content="Data Science & Engineering student. Skills in Python, SQL, Tableau, and web development.">
+    <title>About | Luiz Macedo</title>
+    <meta name="description" content="About Luiz Macedo: UConn Data Science and Engineering student graduating May 2027 and data analyst intern at AK3 Properties.">
+    <meta name="author" content="Luiz Macedo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About | Luiz Macedo">
+    <meta property="og:description" content="About Luiz Macedo: UConn Data Science and Engineering student graduating May 2027 and data analyst intern at AK3 Properties.">
     <meta property="og:image" content="https://luizhmacedo.github.io/assets/images/Transparent_Luiz.png">
     <meta property="og:url" content="https://luizhmacedo.github.io/about.html">
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://luizhmacedo.github.io/about.html">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <nav class="navbar">
-        <a href="index.html" class="logo">Luiz Macedo</a>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="about.html" class="active">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="mobile-menu">
-            <div class="menu-icon">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="menu-links">
-                <a href="index.html">Home</a>
-                <a href="projects.html">Projects</a>
-                <a href="about.html" class="active">About</a>
-                <a href="contact.html">Contact</a>
-            </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo">Luiz Macedo</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="about.html" aria-current="page">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-   
-
-    <section class="about-section"> 
-        <canvas id="data-particles"></canvas>
-        <div class="about-container">
-            <div class="about-image">
-                <img src="assets/images/Transparent_Luiz.png" alt="Luiz Macedo" class="about-profile-picture">
+    <main id="main">
+        <section class="page-head">
+            <div class="container about-grid">
+                <img class="hero-photo" src="assets/images/Transparent_Luiz.png" alt="Photo of Luiz Macedo" width="447" height="559">
+                <div>
+                    <h1>About me</h1>
+                    <p>I'm Luiz Macedo. I'm a senior at UConn studying Data Science &amp; Engineering, and I graduate in May 2027. Before UConn I earned an associate degree at CT State Community College in Norwalk. I live in Connecticut.</p>
+                    <p>Since June 2025 I've worked as a data analyst intern at AK3 Properties in Westport. I build expense and NOI models in Excel for a rental portfolio and turn them into Tableau dashboards.</p>
+                    <p>Outside of work, most of what I build is data pipelines and models: a stock research pipeline with a SQLite database and tests, an LLM pipeline for my senior design team, and a few soccer analytics projects. I'm a big soccer fan, and I like using data to look at the game.</p>
+                    <div class="button-row">
+                        <a class="button" href="contact.html">Get in touch</a>
+                        <a class="button secondary" href="projects.html">See my projects</a>
+                    </div>
+                </div>
             </div>
-            <div class="about-content">
-                <h1>About Me</h1>
-                <div class="about-block">
-                    <p>Hi, I'm Luiz Macedo. I started at Norwalk Community College, now CT State Norwalk, where I earned an A.S. in Software Development. I transferred to UConn, where I'm a senior in Data Science and Engineering graduating in May 2027.</p>
-                </div>
-                <div class="about-block">
-                    <p>I'm passionate about coding and understanding the I.T. world. Another big passion of mine is soccer, and I'm exploring ways to apply data science to the sport especially in scouting and analytics.</p>
-                </div>
-                
+        </section>
+
+        <section class="section">
+            <div class="container narrow">
+                <h2>Education</h2>
+                <ul class="timeline">
+                    <li>
+                        <strong>University of Connecticut</strong><br>
+                        B.S. in Data Science &amp; Engineering
+                        <span class="dates">Expected May 2027</span>
+                    </li>
+                    <li>
+                        <strong>CT State Community College, Norwalk</strong><br>
+                        Associate degree
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container narrow">
+                <h2>Experience</h2>
+                <article class="job">
+                    <div class="job-head">
+                        <h3>Data Analyst Intern, AK3 Properties</h3>
+                        <span class="dates">June 2025 to present</span>
+                    </div>
+                    <p class="where">Westport, CT</p>
+                    <ul>
+                        <li>Build expense and NOI models in Excel for a 25-property rental portfolio that brings in about $1M a year in rent.</li>
+                        <li>Turn those models into Tableau dashboards that show the biggest cost drivers.</li>
+                        <li>Run cash-flow projections and what-if scenarios on rent, vacancy and maintenance to support buy and hold decisions.</li>
+                        <li>Tracked spending through a cost review that brought annual operating expenses down from about $500K to $380K.</li>
+                    </ul>
+                </article>
+                <p style="margin-top:1.25rem">I'm also the team lead for UConn senior design Team 51, working with UConn Health on the <a href="https://github.com/lUIZhMACEDO/rossa-llm-pipeline" target="_blank" rel="noopener noreferrer">ROSSA LLM pipeline</a>.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container narrow">
                 <h2>Skills</h2>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python">
-                        <span>Python</span>
+                <div class="skill-groups">
+                    <div>
+                        <h3>Languages</h3>
+                        <p>Python, SQL, Java, JavaScript, HTML/CSS</p>
                     </div>
-                    <div class="skill-item">
-                        <img src="https://www.svgrepo.com/show/331760/sql-database-generic.svg" alt="SQL">
-                        <span>SQL</span>
+                    <div>
+                        <h3>Data and analytics</h3>
+                        <p>pandas, SQLite, SQL Server, Excel, Tableau</p>
                     </div>
-                    <div class="skill-item">
-                        <img src="https://www.svgrepo.com/show/303388/java-4-logo.svg" alt="Java">
-                        <span>Java</span>
+                    <div>
+                        <h3>Machine learning</h3>
+                        <p>XGBoost, LightGBM, random forest, Ridge regression</p>
                     </div>
-                    <div class="skill-item">
-                        <img src="https://www.svgrepo.com/show/303206/javascript-logo.svg" alt="JavaScript">
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="https://www.svgrepo.com/show/303205/html-5-logo.svg" alt="HTML">
-                        <span>HTML</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="https://www.svgrepo.com/show/303481/css-3-logo.svg" alt="CSS">
-                        <span>CSS</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg" alt="Bootstrap">
-                        <span>Bootstrap</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="assets/project-images/Tableau.png" alt="Tableau">
-                        <span>Tableau</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="assets/project-images/excel.png" alt="Excel">
-                        <span>Excel</span>
+                    <div>
+                        <h3>Engineering</h3>
+                        <p>pytest, GitHub Actions, ruff, Git, Streamlit, FastAPI</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <footer class="social-footer">
-        <div class="social-links">
-            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-github fa-2x"></i></a>
-            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-linkedin fa-2x"></i></a>
-            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon"><i class="fas fa-envelope fa-2x"></i></a>
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
+            <div class="footer-links">
+                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>
