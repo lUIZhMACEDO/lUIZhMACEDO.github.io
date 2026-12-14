@@ -13,150 +13,193 @@
     <meta property="og:url" content="https://luizhmacedo.github.io/">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://luizhmacedo.github.io/">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a10'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306d6a0' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container">
-            <a href="index.html" class="logo">Luiz Macedo</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="projects.html">Projects</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main">
-        <section class="hero">
-            <div class="container">
-                <div>
-                    <h1>Luiz Macedo</h1>
-                    <p class="role">Data analytics and data engineering</p>
-                    <p class="lead">I'm a Data Science &amp; Engineering student at UConn, graduating in May 2027, and a data analyst intern at AK3 Properties. Most of my projects are about getting data into a clean, tested shape and then turning it into something people can use.</p>
-                    <div class="button-row">
-                        <a class="button" href="projects.html">See my projects</a>
-                        <a class="button secondary" href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-                        <a class="button secondary" href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-                    </div>
-                </div>
-                <img class="hero-photo" src="assets/images/Transparent_Luiz.png" alt="Photo of Luiz Macedo" width="447" height="559">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Luiz Macedo</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <div class="menu-icon" role="button" tabindex="0" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-        </section>
+            <div class="menu-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
 
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Projects</h2>
-                    <a href="projects.html">All projects &rarr;</a>
+    <section id="home" class="hero">
+        <canvas id="data-particles"></canvas>
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="name-line">Luiz Macedo</p>
+                <p><span class="typing-text"></span></p>
+                <p class="hero-intro">I'm a Data Science &amp; Engineering student at UConn, graduating in May 2027, and a data analyst intern at AK3 Properties. Most of my projects are about getting data into a clean, tested shape and then turning it into something people can use.</p>
+                <div class="hero-buttons">
+                    <a href="projects.html" class="cta-button">See my projects</a>
+                    <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="cta-button cta-outline"><i class="fab fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="cta-button cta-outline"><i class="fab fa-linkedin"></i> LinkedIn</a>
                 </div>
-                <div class="card-grid">
-                <article class="card">
-                    <p class="kind">Data engineering</p>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/Transparent_Luiz.png" alt="Luiz Macedo" class="profile-picture">
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+            <div class="project-card project-card-featured">
+                <a href="stock-analyst.html">
+                    <div class="project-card-featured-visual">
+                        <span class="project-card-featured-title">Quant Research System</span>
+                        <span class="project-card-featured-badge">DATA ENGINEERING</span>
+                    </div>
                     <h3>Quant Research System</h3>
                     <p>A Python ETL pipeline that loads 5 years of daily stock prices and 16 FRED macro series into a 13-table SQLite schema, with validation checks along the way. It is a tested package with 192 pytest tests and CI on GitHub Actions. A Streamlit dashboard and a weekday email report sit on top.</p>
-                    <ul class="tags"><li>Python</li><li>SQLite</li><li>pytest</li><li>GitHub Actions</li><li>Streamlit</li></ul>
-                    <div class="links"><a href="stock-analyst.html">Write-up</a> <a href="https://github.com/lUIZhMACEDO/quant-research-system" target="_blank" rel="noopener noreferrer">Code</a></div>
-                </article>
-                <article class="card">
-                    <p class="kind">Senior design, UConn Health</p>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">SQLite</span><span class="tech-tag">pytest</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Streamlit</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="stock-analyst.html">Write-up</a>
+                    <a class="btn-secondary" href="https://github.com/lUIZhMACEDO/quant-research-system" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <a href="https://github.com/lUIZhMACEDO/rossa-llm-pipeline" target="_blank" rel="noopener noreferrer">
+                    <div class="project-card-article-visual">
+                        <span class="project-card-article-title">ROSSA LLM Pipeline</span>
+                        <span class="project-card-article-badge">SENIOR DESIGN, UCONN HEALTH</span>
+                    </div>
                     <h3>ROSSA LLM Pipeline</h3>
                     <p>I lead Team 51 on our senior design project. This pipeline reads biomedical papers and fills in the study details for the ROSSA archive form. Every value needs a quote from the paper, and the pipeline checks each quote against the source text. I compared a hosted API model with open models (Qwen 2.5 7B and Llama 3.1 8B).</p>
-                    <ul class="tags"><li>Python</li><li>LLMs</li><li>Data validation</li></ul>
-                    <div class="links"><a href="https://github.com/lUIZhMACEDO/rossa-llm-pipeline" target="_blank" rel="noopener noreferrer">Code</a></div>
-                </article>
-                <article class="card">
-                    <p class="kind">Machine learning</p>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">LLMs</span><span class="tech-tag">Data validation</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="https://github.com/lUIZhMACEDO/rossa-llm-pipeline" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <a href="https://github.com/lUIZhMACEDO/trading-bot-ml" target="_blank" rel="noopener noreferrer">
+                    <div class="project-card-github-visual">
+                        <span class="project-card-github-title">ML Trading Bot</span>
+                        <span class="project-card-github-badge">MACHINE LEARNING</span>
+                    </div>
                     <h3>ML Trading Bot</h3>
                     <p>A walk-forward ensemble of LightGBM, random forest and Ridge models that predicts the direction of 21-day forward returns. It has a backtester that charges costs and slippage, and a FastAPI dashboard that runs on Alpaca paper trading. It is a package with 115 tests and CI.</p>
-                    <ul class="tags"><li>Python</li><li>LightGBM</li><li>FastAPI</li><li>pytest</li><li>GitHub Actions</li></ul>
-                    <div class="links"><a href="https://github.com/lUIZhMACEDO/trading-bot-ml" target="_blank" rel="noopener noreferrer">Code</a></div>
-                </article>
-                <article class="card">
-                    <p class="kind">Machine learning</p>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">LightGBM</span><span class="tech-tag">FastAPI</span><span class="tech-tag">pytest</span><span class="tech-tag">GitHub Actions</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="https://github.com/lUIZhMACEDO/trading-bot-ml" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <a href="soccerproject.html">
+                    <div class="project-card-soccer-visual">
+                        <span class="project-card-soccer-title">Soccer Foul-Won Model</span>
+                        <span class="project-card-soccer-badge">MACHINE LEARNING</span>
+                    </div>
                     <h3>Soccer Foul-Won Model</h3>
                     <p>A calibrated XGBoost model built on about 1.3M StatsBomb events for a Swish Analytics challenge. It uses 24 features over about 381K touches, where only 1.6% end in a foul won, and scores 0.80 ROC-AUC on held-out matches.</p>
-                    <ul class="tags"><li>Python</li><li>XGBoost</li><li>StatsBomb data</li></ul>
-                    <div class="links"><a href="soccerproject.html">Write-up</a></div>
-                    <p class="note">Code is in a private repo.</p>
-                </article>
-                <article class="card">
-                    <p class="kind">Tableau</p>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">StatsBomb data</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="soccerproject.html">Write-up</a>
+                </div>
+                <p class="card-note">Code is in a private repo.</p>
+            </div>
+            <div class="project-card">
+                <a href="injury-analytics.html">
+                    <img src="EPL%20Project%20Pictures/EPLCoverPicture.png" alt="Premier League Injury Dashboard">
                     <h3>Premier League Injury Dashboard</h3>
                     <p>An interactive Tableau dashboard on Premier League injuries from 2022 to 2025, broken down by position, age and height.</p>
-                    <ul class="tags"><li>Tableau</li></ul>
-                    <div class="links"><a href="injury-analytics.html">Write-up</a></div>
-                </article>
-                <article class="card">
-                    <p class="kind">SQL</p>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">Tableau</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="injury-analytics.html">Write-up</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <a href="DBproject.html">
+                    <img src="DBproject/image.png" alt="Premier League SQL Database">
                     <h3>Premier League SQL Database</h3>
                     <p>A SQL Server database of Premier League results since 1992, with a stored procedure and a trigger that keep each team's home and away records up to date.</p>
-                    <ul class="tags"><li>SQL Server</li><li>T-SQL</li></ul>
-                    <div class="links"><a href="DBproject.html">Write-up</a></div>
-                </article>
+                </a>
+                <div class="tech-stack"><span class="tech-tag">SQL Server</span><span class="tech-tag">T-SQL</span></div>
+                <div class="project-links">
+                    <a class="btn-secondary" href="DBproject.html">Write-up</a>
                 </div>
             </div>
-        </section>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="projects.html" class="cta-button">View All Projects &rarr;</a>
+        </div>
+    </section>
 
-        <section class="section" id="experience">
-            <div class="container">
-                <h2>Experience</h2>
-                <article class="job">
-                    <div class="job-head">
-                        <h3>Data Analyst Intern, AK3 Properties</h3>
-                        <span class="dates">June 2025 to present</span>
-                    </div>
-                    <p class="where">Westport, CT</p>
-                    <ul>
-                        <li>Build expense and NOI models in Excel for a 25-property rental portfolio that brings in about $1M a year in rent.</li>
-                        <li>Turn those models into Tableau dashboards that show the biggest cost drivers.</li>
-                        <li>Run cash-flow projections and what-if scenarios on rent, vacancy and maintenance to support buy and hold decisions.</li>
-                        <li>Tracked spending through a cost review that lowered the portfolio's annual operating expenses.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="section" id="skills">
-            <div class="container">
-                <h2>Skills</h2>
-                <div class="skill-groups">
-                    <div>
-                        <h3>Languages</h3>
-                        <p>Python, SQL, Java, JavaScript</p>
-                    </div>
-                    <div>
-                        <h3>Data engineering</h3>
-                        <p>SQLite, PostgreSQL, data-quality checks, Docker</p>
-                    </div>
-                    <div>
-                        <h3>Analytics and ML</h3>
-                        <p>pandas, NumPy, scikit-learn, XGBoost, LightGBM, LLM APIs, Tableau, Excel</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
+    <!-- Experience Section -->
+    <section class="home-section" id="experience">
         <div class="container">
-            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
-            <div class="footer-links">
-                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <h2 class="section-title">Experience</h2>
+            <div class="project-description job-card">
+                <div class="job-head">
+                    <h3>Data Analyst Intern, AK3 Properties</h3>
+                    <span class="job-dates">June 2025 to present</span>
+                </div>
+                <p class="job-where">Westport, CT</p>
+                <ul>
+                    <li>Build expense and NOI models in Excel for a 25-property rental portfolio that brings in about $1M a year in rent.</li>
+                    <li>Turn those models into Tableau dashboards that show the biggest cost drivers.</li>
+                    <li>Run cash-flow projections and what-if scenarios on rent, vacancy and maintenance to support buy and hold decisions.</li>
+                    <li>Tracked spending through a cost review that lowered the portfolio's annual operating expenses.</li>
+                </ul>
             </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="home-section" id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills</h2>
+            <div class="skill-group-grid">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="skills"><ul><li>Python</li><li>SQL</li><li>Java</li><li>JavaScript</li></ul></div>
+                </div>
+                <div class="skill-group">
+                    <h3>Data engineering</h3>
+                    <div class="skills"><ul><li>SQLite</li><li>PostgreSQL</li><li>data-quality checks</li><li>Docker</li></ul></div>
+                </div>
+                <div class="skill-group">
+                    <h3>Analytics and ML</h3>
+                    <div class="skills"><ul><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>LLM APIs</li><li>Tableau</li><li>Excel</li></ul></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="social-footer">
+        <div class="social-links">
+            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope fa-2x"></i></a>
         </div>
     </footer>
 

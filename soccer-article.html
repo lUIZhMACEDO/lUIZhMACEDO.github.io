@@ -13,62 +13,63 @@
     <meta property="og:url" content="https://luizhmacedo.github.io/soccer-article.html">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://luizhmacedo.github.io/soccer-article.html">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a10'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306d6a0' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container">
-            <a href="index.html" class="logo">Luiz Macedo</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html" aria-current="page">Projects</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Luiz Macedo</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <div class="menu-icon" role="button" tabindex="0" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="menu-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <main id="main">
-        <section class="page-head">
-            <div class="container narrow">
-                <a class="back-link" href="projects.html">&larr; All projects</a>
-                <p class="eyebrow">Writing</p>
-                <h1>The 2022 World Cup in Qatar</h1>
-                <p class="lead">An opinion piece I wrote about corruption around the 2022 World Cup.</p>
-                <p>It focuses on how migrant workers were treated while the stadiums and infrastructure were built, and on how FIFA officials and local organizers looked the other way while money and influence shaped the tournament.</p>
-                <div class="button-row">
-                    <a class="button" href="assets/docs/soccer-article.pdf"><i class="fas fa-file-pdf" aria-hidden="true"></i> Open the PDF</a>
+    <canvas id="data-particles"></canvas>
+
+    <section class="project-detail">
+        <h1>The 2022 World Cup in Qatar</h1>
+        <div class="project-content">
+            <div class="project-description">
+                <h2>Overview</h2>
+                <p>An opinion piece I wrote about corruption around the 2022 World Cup. It focuses on how migrant workers were treated while the stadiums and infrastructure were built, and on how FIFA officials and local organizers looked the other way while money and influence shaped the tournament.</p>
+
+                <h2>Article</h2>
+                <p style="color:#ccc; margin-bottom: 1rem;">You can read the full piece below, or open the PDF on its own.</p>
+                <iframe class="pdf-frame" src="assets/docs/soccer-article.pdf#view=FitH" title="World Cup 2022 article (PDF)"></iframe>
+
+                <div class="project-links" style="margin-top: 2rem;">
+                    <a href="assets/docs/soccer-article.pdf" class="btn-primary">Open the PDF</a>
+                    <a href="projects.html" class="btn-secondary">Back to Projects</a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="section" style="padding-top:0">
-            <div class="container narrow">
-                <div class="embed-wrap">
-                    <iframe class="pdf-frame" src="assets/docs/soccer-article.pdf#view=FitH" title="World Cup 2022 article (PDF)"></iframe>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
-            <div class="footer-links">
-                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
-            </div>
+    <footer class="social-footer">
+        <div class="social-links">
+            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope fa-2x"></i></a>
         </div>
     </footer>
 

@@ -13,58 +13,62 @@
     <meta property="og:url" content="https://luizhmacedo.github.io/stock-analyst.html">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://luizhmacedo.github.io/stock-analyst.html">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a10'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306d6a0' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container">
-            <a href="index.html" class="logo">Luiz Macedo</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html" aria-current="page">Projects</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main id="main">
-        <section class="page-head">
-            <div class="container narrow">
-                <a class="back-link" href="projects.html">&larr; All projects</a>
-                <p class="eyebrow">Data engineering</p>
-                <h1>Quant Research System</h1>
-                <p class="lead">A Python pipeline that collects market and economic data, checks it, stores it in a SQLite database, and turns it into a dashboard and a weekday email report.</p>
-                <div class="button-row">
-                    <a class="button" href="https://github.com/lUIZhMACEDO/quant-research-system" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> View the code</a>
-                </div>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Luiz Macedo</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <div class="menu-icon" role="button" tabindex="0" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-        </section>
+            <div class="menu-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
 
-        <section class="section" style="padding-top:0">
-            <div class="container narrow prose">
-                <div class="facts">
+    <canvas id="data-particles"></canvas>
+
+    <section class="project-detail">
+        <h1>Quant Research System</h1>
+        <div class="project-content">
+            <div class="project-description">
+                <h2>Overview</h2>
+                <p>A Python pipeline that collects market and economic data, checks it, stores it in a SQLite database, and turns it into a dashboard and a weekday email report.</p>
+                <div class="fact-grid">
                     <div class="fact"><strong>5 years</strong><span>of daily prices</span></div>
                     <div class="fact"><strong>16</strong><span>FRED macro series</span></div>
                     <div class="fact"><strong>13</strong><span>SQLite tables</span></div>
                     <div class="fact"><strong>192</strong><span>pytest tests</span></div>
                 </div>
+                <div class="project-links">
+                    <a class="btn-primary" href="https://github.com/lUIZhMACEDO/quant-research-system" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> View the code</a>
+                </div>
 
-                <h2>Why I built it</h2>
+                <h2>Why I Built It</h2>
                 <p>I used to check my stocks by hand, flipping between Yahoo Finance and a spreadsheet. This started as a small script to do that for me. It grew into a real data pipeline, and I recently restructured it so it is tested and easier to work on.</p>
+            </div>
 
-                <h2>How it works</h2>
-                <ol class="steps">
+            <div class="project-description">
+                <h2>How It Works</h2>
+                <ol>
                     <li><strong>Ingest.</strong> Pull 5 years of daily prices for a list of tickers, plus 16 macro series from FRED.</li>
                     <li><strong>Validate.</strong> Run data-quality checks on what came in and report any problems.</li>
                     <li><strong>Store.</strong> Load everything into a 13-table SQLite schema.</li>
@@ -76,21 +80,32 @@
                 <p>The code lives in a <code>src/</code> package with 192 pytest tests, and none of them need the network. CI on GitHub Actions runs ruff and pytest. Settings like API keys and email credentials come from environment variables, so nothing sensitive is in the code.</p>
 
                 <h2>Tools</h2>
-                <ul class="tags"><li>Python</li><li>pandas</li><li>SQLite</li><li>yfinance</li><li>FRED</li><li>pytest</li><li>ruff</li><li>GitHub Actions</li><li>Streamlit</li></ul>
+                <div class="tech-stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">pandas</span>
+                    <span class="tech-tag">SQLite</span>
+                    <span class="tech-tag">yfinance</span>
+                    <span class="tech-tag">FRED</span>
+                    <span class="tech-tag">pytest</span>
+                    <span class="tech-tag">ruff</span>
+                    <span class="tech-tag">GitHub Actions</span>
+                    <span class="tech-tag">Streamlit</span>
+                </div>
 
                 <p class="callout">The live dashboard is password protected, so it isn't embedded here. The README in the repo shows how to run the pipeline locally on sample data.</p>
             </div>
-        </section>
-    </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
-            <div class="footer-links">
-                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <div class="back-button">
+                <a href="projects.html" class="btn">Back to Projects</a>
             </div>
+        </div>
+    </section>
+
+    <footer class="social-footer">
+        <div class="social-links">
+            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope fa-2x"></i></a>
         </div>
     </footer>
 

@@ -13,115 +13,174 @@
     <meta property="og:url" content="https://luizhmacedo.github.io/injury-analytics.html">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://luizhmacedo.github.io/injury-analytics.html">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060a10'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%2306d6a0' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://public.tableau.com/javascripts/api/tableau-2.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-<body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header">
-        <div class="container">
-            <a href="index.html" class="logo">Luiz Macedo</a>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-            <nav class="site-nav" id="site-nav" aria-label="Main">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="projects.html" aria-current="page">Projects</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
+<body class="injury-page">
+    <nav class="navbar">
+        <a href="index.html" class="logo">Luiz Macedo</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="mobile-menu">
+            <div class="menu-icon" role="button" tabindex="0" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="menu-links">
+                <a href="index.html">Home</a>
+                <a href="projects.html" class="active">Projects</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <main id="main">
-        <section class="page-head">
-            <div class="container narrow">
-                <a class="back-link" href="projects.html">&larr; All projects</a>
-                <p class="eyebrow">Tableau</p>
-                <h1>Premier League Injury Dashboard (2022-2025)</h1>
-                <p class="lead">A Tableau dashboard that looks at which kinds of players get injured most in the Premier League, by position, age and height.</p>
+    <canvas id="data-particles"></canvas>
+
+    <section class="project-detail">
+        <h1>Premier League Injury Dashboard (2022-2025)</h1>
+        <div class="project-content">
+            <div class="project-description">
+                <h2>Overview</h2>
+                <p>A Tableau dashboard that looks at which kinds of players get injured most in the Premier League, by position, age and height.</p>
                 <p>As a soccer fan, I wanted to see whether injuries follow patterns you can spot in a player's profile. The data covers 2022 to 2025. Most of the charts are counts, not rates, so they show where injuries pile up rather than who is most likely to get hurt.</p>
             </div>
-        </section>
 
-        <section class="section" style="padding-top:0">
-            <div class="container">
-                <h2>Interactive dashboard</h2>
-                <p class="muted">Use the filters to drill down. It works best on a laptop. On a phone, scroll sideways or <a href="https://public.tableau.com/views/Book1_17671353341480/Dashboard1" target="_blank" rel="noopener noreferrer">open it on Tableau Public</a>.</p>
-                <div class="embed-wrap">
-                    <div id="tableau-viz-container"></div>
-                </div>
-                <script>
-                    window.addEventListener('load', function () {
-                        if (typeof tableau === 'undefined') return;
-                        new tableau.Viz(
-                            document.getElementById('tableau-viz-container'),
-                            'https://public.tableau.com/views/Book1_17671353341480/Dashboard1',
-                            { width: '100%', height: '100%', hideTabs: true, hideToolbar: false }
-                        );
-                    });
-                </script>
+            <!-- FULL-WIDTH SECTION JUST FOR TABLEAU -->
+            <section class="tableau-full-section">
+                <h3 class="tableau-title">Interactive Tableau Dashboard</h3>
+                <p class="tableau-subtitle">
+                    Use the filters to drill down. It works best on a laptop. On a phone, scroll sideways or <a href="https://public.tableau.com/views/Book1_17671353341480/Dashboard1" target="_blank" rel="noopener noreferrer">open it on Tableau Public</a>.
+                </p>
+                <div id="tableau-viz-container"></div>
+            </section>
+            <script src="https://public.tableau.com/javascripts/api/tableau-2.9.2.min.js"></script>
+            <script>
+                const container = document.getElementById('tableau-viz-container');
+                const url = 'https://public.tableau.com/views/Book1_17671353341480/Dashboard1';
+
+                function initViz() {
+                    if (typeof tableau === 'undefined') return;
+                    const options = {
+                        width: '100%',
+                        height: '100%',
+                        hideTabs: true,
+                        hideToolbar: false
+                    };
+                    window.dashboardViz = new tableau.Viz(container, url, options);
+                }
+
+                if (document.readyState === 'loading') {
+                    window.addEventListener('load', initViz);
+                } else {
+                    initViz();
+                }
+            </script>
+
+            <div class="project-description">
+                <h2>The Charts</h2>
+                <p>Click any chart below to see it full size.</p>
             </div>
-        </section>
 
-        <section class="section">
-            <div class="container">
-                <h2>The charts</h2>
-                <p class="muted">Click a chart to see it full size.</p>
-                <div class="figure-grid">
-                    <figure>
-                        <button class="zoom" type="button" aria-label="Enlarge: Player profiles with the most injuries"><img src="EPL%20Project%20Pictures/EPL%20Injured%20Profiles.png" alt="Bar chart of player profiles with the most injuries" loading="lazy"></button>
-                        <figcaption><strong>Player profiles with the most injuries</strong>Each bar combines position, age range and height. Centre-backs between 184 and 195 cm tall fill most of the top spots.</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="zoom" type="button" aria-label="Enlarge: Injuries per position"><img src="EPL%20Project%20Pictures/EPLInjuries%20Per%20Position.png" alt="Bar chart of injuries per position" loading="lazy"></button>
-                        <figcaption><strong>Injuries per position</strong>Centre-backs have 3,031 injuries, far more than any other position. Centre forwards are next with 1,824.</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="zoom" type="button" aria-label="Enlarge: Injuries by height (cm)"><img src="EPL%20Project%20Pictures/EPL%20Injuries%20Per%20height.png" alt="Bar chart of injuries by height" loading="lazy"></button>
-                        <figcaption><strong>Injuries by height (cm)</strong>Players between 178 and 183 cm have the most injuries (4,985), followed by 184 to 189 cm (4,083).</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="zoom" type="button" aria-label="Enlarge: Average injuries by age"><img src="EPL%20Project%20Pictures/EPL%20Injuries%20Per%20Age%20Group.png" alt="Line chart of average injuries by age" loading="lazy"></button>
-                        <figcaption><strong>Average injuries by age</strong>Injuries climb quickly after age 20, stay high from about 22 to 28, then level off. There is another spike at 35.</figcaption>
-                    </figure>
-                    <figure>
-                        <button class="zoom" type="button" aria-label="Enlarge: Most common injuries"><img src="EPL%20Project%20Pictures/EPL%20most%20common%20injuries.png" alt="Bar chart of the most common injury types" loading="lazy"></button>
-                        <figcaption><strong>Most common injuries</strong>Knee injuries (1,064), ankle injuries (947) and muscle injuries (826) are the three most common types.</figcaption>
-                    </figure>
+            <div class="charts-grid">
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="EPL%20Project%20Pictures/EPL%20Injured%20Profiles.png" alt="Bar chart of player profiles with the most injuries" class="chart-image" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Player Profiles with the Most Injuries</h4>
+                        <p>Each bar combines position, age range and height. Centre-backs between 184 and 195 cm tall fill most of the top spots.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="EPL%20Project%20Pictures/EPLInjuries%20Per%20Position.png" alt="Bar chart of injuries per position" class="chart-image" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Injuries per Position</h4>
+                        <p>Centre-backs have 3,031 injuries, far more than any other position. Centre forwards are next with 1,824.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="EPL%20Project%20Pictures/EPL%20Injuries%20Per%20height.png" alt="Bar chart of injuries by height" class="chart-image" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Injuries by Height (cm)</h4>
+                        <p>Players between 178 and 183 cm have the most injuries (4,985), followed by 184 to 189 cm (4,083).</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="EPL%20Project%20Pictures/EPL%20Injuries%20Per%20Age%20Group.png" alt="Line chart of average injuries by age" class="chart-image" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Average Injuries by Age</h4>
+                        <p>Injuries climb quickly after age 20, stay high from about 22 to 28, then level off. There is another spike at 35.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="EPL%20Project%20Pictures/EPL%20most%20common%20injuries.png" alt="Bar chart of the most common injury types" class="chart-image" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Most Common Injuries</h4>
+                        <p>Knee injuries (1,064), ankle injuries (947) and muscle injuries (826) are the three most common types.</p>
+                    </div>
                 </div>
             </div>
-        </section>
 
-        <section class="section">
-            <div class="container narrow">
-                <h2>What stood out</h2>
+            <div class="project-description">
+                <h2>What Stood Out</h2>
                 <ul>
                     <li>Centre-backs stand out by a wide margin, both in the position totals and in the profile breakdown.</li>
                     <li>Most injuries happen to players between 178 and 189 cm tall.</li>
                     <li>Injuries are highest for players in their twenties, with a second spike at 35.</li>
                     <li>Knee, ankle and muscle injuries are the most common types by a clear gap.</li>
                 </ul>
-                <h2 style="margin-top:2rem">Tools</h2>
-                <ul class="tags"><li>Tableau</li><li>Tableau Public</li></ul>
-            </div>
-        </section>
-    </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p>&copy; <span class="year">2026</span> Luiz Macedo</p>
-            <div class="footer-links">
-                <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
-                <a href="mailto:luizhmacedo0@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                <h2>Tools</h2>
+                <div class="tech-stack">
+                    <span class="tech-tag">Tableau</span>
+                    <span class="tech-tag">Tableau Public</span>
+                </div>
             </div>
+
+            <div class="back-button">
+                <a href="projects.html" class="btn">Back to Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="social-footer">
+        <div class="social-links">
+            <a href="https://github.com/lUIZhMACEDO" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i class="fab fa-github fa-2x"></i></a>
+            <a href="https://www.linkedin.com/in/luiz-macedo-cs1/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin fa-2x"></i></a>
+            <a href="mailto:luizhmacedo0@gmail.com" class="social-icon" aria-label="Email"><i class="fas fa-envelope fa-2x"></i></a>
         </div>
     </footer>
 
