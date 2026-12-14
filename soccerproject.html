@@ -82,6 +82,65 @@
                 <p class="callout">The code is in a private repo, so there's no public link for this one.</p>
             </div>
 
+            <div class="project-description">
+                <h2>The Charts</h2>
+                <p>These come straight from my notebook. The model charts are scored on held-out matches. Click any chart to see it full size.</p>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="assets/images/projects/soccer-foul-model/roc-pr-calibration.webp" alt="Three charts comparing logistic regression and XGBoost: ROC curves with AUC 0.796 and 0.797, precision-recall curves against a 0.016 base rate, and a calibration plot of raw versus calibrated XGBoost probabilities" class="chart-image" width="1200" height="330" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>ROC, Precision-Recall and Calibration</h4>
+                        <p>XGBoost reaches 0.797 ROC-AUC, about the same as logistic regression, and a better precision-recall curve. The raw XGBoost probabilities run far too high, and calibration brings them back onto the diagonal.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="assets/images/projects/soccer-foul-model/predicted-buckets.webp" alt="Bar chart of the real foul-won rate in ten buckets of predicted probability, rising from near zero in bucket 1 to about 0.078 in bucket 10, with the 0.016 base rate marked" class="chart-image" width="619" height="390" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Real Foul Rate by Predicted Bucket</h4>
+                        <p>Touches sorted into ten buckets by predicted probability. The top bucket wins a foul about 7.8% of the time, almost five times the 1.6% base rate.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="assets/images/projects/soccer-foul-model/feature-importance.webp" alt="Horizontal bar chart of permutation feature importance, led by player_rate, under_pressure and prev_pass_len" class="chart-image" width="790" height="490" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Most Important Features</h4>
+                        <p>Permutation importance, measured as the drop in PR-AUC when a feature is shuffled. The player's foul-won rate in the training matches, being under pressure and the length of the previous pass matter most.</p>
+                    </div>
+                </div>
+                <div class="chart-item">
+                    <div class="image-wrapper">
+                        <img src="assets/images/projects/soccer-foul-model/pitch-heatmap.webp" alt="Heatmap of foul-won rate by pitch location with the team attacking to the right, highest along the touchlines and lowest inside the penalty areas" class="chart-image" width="781" height="477" loading="lazy">
+                        <div class="image-overlay">
+                            <span>Click to Zoom</span>
+                        </div>
+                    </div>
+                    <div class="chart-caption">
+                        <h4>Foul-Won Rate by Pitch Location</h4>
+                        <p>Touches near the touchlines and in the defensive half win fouls most often. Inside the penalty areas the rate drops close to zero.</p>
+                    </div>
+                </div>
+            </div>
+
             <div class="back-button">
                 <a href="projects.html" class="btn">Back to Projects</a>
             </div>
